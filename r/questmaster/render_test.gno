@@ -136,7 +136,7 @@ func TestRenderQuestStates(cur realm, t *testing.T) {
 	has(t, open, "[Open in gnoweb]("+base+"$help&func=ClaimQuest&id=7)", "claim link")
 	has(t, open, "[Open in gnoweb]("+base+"$help&func=CancelQuest&id=7)", "cancel link")
 	has(t, open, `-pkgpath "gno.land/r/g1llc3lq3zmjtjdk29dk52munrzxt5ne746cl7r8/questmaster" -func "ClaimQuest" -args "7"`, "gnokey claim")
-	has(t, open, "-chainid onyx-1 -remote https://rpc.onyx.testnets.gno.land:443 KEY", "onyx pinned")
+	has(t, open, "-chainid gnoland-1 -remote https://rpc.gno.land:443 KEY", "mainnet pinned")
 	hasNot(t, open, "ApproveWork", "no approve when open")
 
 	claimedPage := renders(t, "quest/4")
@@ -257,16 +257,16 @@ func TestRenderBadPaths(cur realm, t *testing.T) {
 func TestRenderHelp(cur realm, t *testing.T) {
 	resetState()
 	h := renders(t, "help")
-	has(t, h, "**Onyx test network** (`onyx-1`)", "testnet note")
-	has(t, h, "test GNOT", "test GNOT")
+	has(t, h, "**Gno.land mainnet** (`gnoland-1`)", "mainnet note")
+	has(t, h, "real **GNOT**", "real GNOT")
 	for _, fn := range []string{"PostQuest", "ClaimQuest", "SubmitWork", "ApproveWork", "RejectWork", "CancelQuest", "UnclaimQuest", "ReleaseQuest", "ClaimPayout"} {
 		has(t, h, `-func "`+fn+`"`, "command for "+fn)
 	}
 	has(t, h, `-func "PostQuest" -args "Fix a typo in the docs" -args "Details of the task" -args "20000" -send "5000000ugnot"`, "post with send")
-	hasNot(t, h, "gnoland-1", "no mainnet")
-	hasNot(t, h, "rpc.gno.land", "no mainnet rpc")
+	hasNot(t, h, "onyx-1", "no onyx")
+	hasNot(t, h, "rpc.onyx.testnets.gno.land", "no onyx rpc")
 	hasNot(t, h, "rpc.latest", "no moving alias")
-	uassert.Equal(t, 9, strings.Count(h, "-chainid onyx-1 -remote https://rpc.onyx.testnets.gno.land:443 KEY"), "every command pinned to Onyx")
+	uassert.Equal(t, 9, strings.Count(h, "-chainid gnoland-1 -remote https://rpc.gno.land:443 KEY"), "every command pinned to mainnet")
 }
 
 func TestFormatHelpers(t *testing.T) {

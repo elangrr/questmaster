@@ -91,7 +91,7 @@ func renderHome(page int) string {
 		"A builder takes the task, does the work and sends a link to it. When the poster approves, the realm pays the builder. " +
 		"If the poster never answers, the builder can collect the reward after the review window. Nobody else, not even the authors, can move the locked GNOT.\n\n")
 
-	b.WriteString("_Runs on the Onyx test network with test GNOT._\n\n")
+	b.WriteString("_Runs on Gno.land mainnet (`gnoland-1`) with real GNOT._\n\n")
 	b.WriteString("**Post a quest:** " + postLinks() + " · [How it works](#how-it-works) · [Help and commands](" + pageURL("help") + ") · [Paid quests](" + pageURL("paid") + ")\n\n")
 
 	b.WriteString("## Board\n\n")
@@ -268,7 +268,7 @@ func nextSteps(q *escrow.Quest, h int64) string {
 	for _, s := range steps {
 		b.WriteString("- " + s.text + " [Open in gnoweb](" + txLink(s.fn).AddArgs("id", id).URL() + ")\n")
 	}
-	b.WriteString("\nWith gnokey on Onyx (replace `KEY` with your key name):\n\n```\n")
+	b.WriteString("\nWith gnokey on gnoland-1 (replace `KEY` with your key name):\n\n```\n")
 	for _, s := range steps {
 		b.WriteString(gnokeyCall(s.fn, id, extraArg(s.fn), "") + "\n")
 	}
@@ -357,10 +357,10 @@ func renderHelp() string {
 	var b strings.Builder
 	b.WriteString("# How to use QuestMaster\n\n")
 	b.WriteString("[Board](" + pageURL("") + ")\n\n")
-	b.WriteString("> [!NOTE]\n> QuestMaster runs on the **Onyx test network** (`onyx-1`) and uses **test GNOT** from the faucet, not real money.\n\n")
+	b.WriteString("> [!NOTE]\n> QuestMaster runs on **Gno.land mainnet** (`gnoland-1`) and uses real **GNOT**.\n\n")
 	b.WriteString("Every action is a transaction on this realm. Use either:\n\n")
 	b.WriteString("- **gnoweb**: the action links on each quest page open a form for the function, with the quest number filled in. Sign it with a browser wallet such as Adena, or copy the gnokey command the form shows.\n")
-	b.WriteString("- **gnokey**: the commands below, already set for Onyx. Replace `KEY` with your key name and `ID` with the quest number.\n\n")
+	b.WriteString("- **gnokey**: the commands below, already set for `gnoland-1`. Replace `KEY` with your key name and `ID` with the quest number.\n\n")
 	b.WriteString("Only direct calls from a wallet are accepted (not calls from other realms or `maketx run` scripts). Only `PostQuest` takes coins; every other call must send none.\n\n")
 
 	b.WriteString(reviewWarning())
@@ -370,7 +370,7 @@ func renderHelp() string {
 		" characters), work window in blocks (" + blocksStr(escrow.MinWorkBlocks) + " to " + blocksStr(escrow.MaxWorkBlocks) + "). " +
 		"Anyone except you can claim your quest while it is open; once it is claimed, closing it (below) stops new claims. " +
 		"Posting also stores the quest on chain. The chain charges a storage deposit for that, paid by the poster on top of the reward: " +
-		"about 0.65 to 0.8 GNOT for a new quest at 100 ugnot per byte, the price on Onyx (measured on a local node). It is held by the chain, not by this realm, and is not part of the escrow; when a later call makes the stored data smaller, the chain returns that share to whoever made the call.\n\n")
+		"about 0.65 to 0.8 GNOT for a new quest at 100 ugnot per byte (measured on a local node). It is held by the chain, not by this realm, and is not part of the escrow; when a later call makes the stored data smaller, the chain returns that share to whoever made the call.\n\n")
 	b.WriteString("With gnoweb, pick a reward: " + postLinks() + ". The form shows the amount and asks you to confirm adding the coins. " +
 		"For another amount, change `.send=` in the link's address or use gnokey.\n\n")
 	b.WriteString("```\n" + gnokeyCall("PostQuest", "", "", "5000000ugnot") + "\n```\n\n")
@@ -504,11 +504,10 @@ func gnokeyCall(fn, id, arg, send string) string {
 	return cmd + " -gas-fee 100000ugnot -gas-wanted 10000000 -broadcast -chainid " + chainID + " -remote " + chainRPC + " KEY"
 }
 
-// QuestMaster runs on the Onyx test network only; every example command
-// targets it.
+// QuestMaster runs on Gno.land mainnet; every example command targets it.
 const (
-	chainID  = "onyx-1"
-	chainRPC = "https://rpc.onyx.testnets.gno.land:443"
+	chainID  = "gnoland-1"
+	chainRPC = "https://rpc.gno.land:443"
 )
 
 // pageOf returns the ids for page (newest first) and prev/next links.

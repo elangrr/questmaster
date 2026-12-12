@@ -71,7 +71,7 @@ func main(cur realm) {
 //
 // A bounty board for small tasks, paid in GNOT. A poster describes a task and locks the reward in this realm. A builder takes the task, does the work and sends a link to it. When the poster approves, the realm pays the builder. If the poster never answers, the builder can collect the reward after the review window. Nobody else, not even the authors, can move the locked GNOT.
 //
-// _Runs on the Onyx test network with test GNOT._
+// _Runs on Gno.land mainnet (`gnoland-1`) with real GNOT._
 //
 // **Post a quest:** [1 GNOT](/r/g1llc3lq3zmjtjdk29dk52munrzxt5ne746cl7r8/questmaster$help&func=PostQuest&.send=1000000ugnot) · [5 GNOT](/r/g1llc3lq3zmjtjdk29dk52munrzxt5ne746cl7r8/questmaster$help&func=PostQuest&.send=5000000ugnot) · [10 GNOT](/r/g1llc3lq3zmjtjdk29dk52munrzxt5ne746cl7r8/questmaster$help&func=PostQuest&.send=10000000ugnot) · [How it works](#how-it-works) · [Help and commands](/r/g1llc3lq3zmjtjdk29dk52munrzxt5ne746cl7r8/questmaster:help) · [Paid quests](/r/g1llc3lq3zmjtjdk29dk52munrzxt5ne746cl7r8/questmaster:paid)
 //
@@ -142,12 +142,12 @@ func main(cur realm) {
 // - **Reject**: the poster refuses the work with a reason, until block 172,923. The quest opens again. [Open in gnoweb](/r/g1llc3lq3zmjtjdk29dk52munrzxt5ne746cl7r8/questmaster$help&func=RejectWork&id=4)
 // - **Close quest**: the poster stops the quest. No coins move now; the builder keeps their turn, and if it ends without approval the reward goes back to the poster. It cannot be undone. [Open in gnoweb](/r/g1llc3lq3zmjtjdk29dk52munrzxt5ne746cl7r8/questmaster$help&func=CancelQuest&id=4)
 //
-// With gnokey on Onyx (replace `KEY` with your key name):
+// With gnokey on gnoland-1 (replace `KEY` with your key name):
 //
 // ```
-// gnokey maketx call -pkgpath "gno.land/r/g1llc3lq3zmjtjdk29dk52munrzxt5ne746cl7r8/questmaster" -func "ApproveWork" -args "4" -gas-fee 100000ugnot -gas-wanted 10000000 -broadcast -chainid onyx-1 -remote https://rpc.onyx.testnets.gno.land:443 KEY
-// gnokey maketx call -pkgpath "gno.land/r/g1llc3lq3zmjtjdk29dk52munrzxt5ne746cl7r8/questmaster" -func "RejectWork" -args "4" -args "What is missing" -gas-fee 100000ugnot -gas-wanted 10000000 -broadcast -chainid onyx-1 -remote https://rpc.onyx.testnets.gno.land:443 KEY
-// gnokey maketx call -pkgpath "gno.land/r/g1llc3lq3zmjtjdk29dk52munrzxt5ne746cl7r8/questmaster" -func "CancelQuest" -args "4" -gas-fee 100000ugnot -gas-wanted 10000000 -broadcast -chainid onyx-1 -remote https://rpc.onyx.testnets.gno.land:443 KEY
+// gnokey maketx call -pkgpath "gno.land/r/g1llc3lq3zmjtjdk29dk52munrzxt5ne746cl7r8/questmaster" -func "ApproveWork" -args "4" -gas-fee 100000ugnot -gas-wanted 10000000 -broadcast -chainid gnoland-1 -remote https://rpc.gno.land:443 KEY
+// gnokey maketx call -pkgpath "gno.land/r/g1llc3lq3zmjtjdk29dk52munrzxt5ne746cl7r8/questmaster" -func "RejectWork" -args "4" -args "What is missing" -gas-fee 100000ugnot -gas-wanted 10000000 -broadcast -chainid gnoland-1 -remote https://rpc.gno.land:443 KEY
+// gnokey maketx call -pkgpath "gno.land/r/g1llc3lq3zmjtjdk29dk52munrzxt5ne746cl7r8/questmaster" -func "CancelQuest" -args "4" -gas-fee 100000ugnot -gas-wanted 10000000 -broadcast -chainid gnoland-1 -remote https://rpc.gno.land:443 KEY
 // ```
 //
 // _Times are approximate, at about 3.5 seconds per block; deadlines are exact block heights._
@@ -225,11 +225,11 @@ func main(cur realm) {
 // - **Submit work**: the builder sends a link to the work (starting with `https://`), until block 20,123. [Open in gnoweb](/r/g1llc3lq3zmjtjdk29dk52munrzxt5ne746cl7r8/questmaster$help&func=SubmitWork&id=6)
 // - **Unclaim**: the builder gives the quest back. It is closing, so it ends and the reward goes back to the poster. [Open in gnoweb](/r/g1llc3lq3zmjtjdk29dk52munrzxt5ne746cl7r8/questmaster$help&func=UnclaimQuest&id=6)
 //
-// With gnokey on Onyx (replace `KEY` with your key name):
+// With gnokey on gnoland-1 (replace `KEY` with your key name):
 //
 // ```
-// gnokey maketx call -pkgpath "gno.land/r/g1llc3lq3zmjtjdk29dk52munrzxt5ne746cl7r8/questmaster" -func "SubmitWork" -args "6" -args "https://link-to-your-work" -gas-fee 100000ugnot -gas-wanted 10000000 -broadcast -chainid onyx-1 -remote https://rpc.onyx.testnets.gno.land:443 KEY
-// gnokey maketx call -pkgpath "gno.land/r/g1llc3lq3zmjtjdk29dk52munrzxt5ne746cl7r8/questmaster" -func "UnclaimQuest" -args "6" -gas-fee 100000ugnot -gas-wanted 10000000 -broadcast -chainid onyx-1 -remote https://rpc.onyx.testnets.gno.land:443 KEY
+// gnokey maketx call -pkgpath "gno.land/r/g1llc3lq3zmjtjdk29dk52munrzxt5ne746cl7r8/questmaster" -func "SubmitWork" -args "6" -args "https://link-to-your-work" -gas-fee 100000ugnot -gas-wanted 10000000 -broadcast -chainid gnoland-1 -remote https://rpc.gno.land:443 KEY
+// gnokey maketx call -pkgpath "gno.land/r/g1llc3lq3zmjtjdk29dk52munrzxt5ne746cl7r8/questmaster" -func "UnclaimQuest" -args "6" -gas-fee 100000ugnot -gas-wanted 10000000 -broadcast -chainid gnoland-1 -remote https://rpc.gno.land:443 KEY
 // ```
 //
 // _Times are approximate, at about 3.5 seconds per block; deadlines are exact block heights._
